@@ -18,11 +18,11 @@ Strong focus on software quality, testing (JUnit, Mockito), and production-ready
 ## Flagship Project — Qanouni: AI-Powered Moroccan Legal Assistant
 *Master's Thesis (PFE) · Private Repository · [qanouni.online](https://qanouni.online)*
 
-A full-stack legal assistant that answers questions about Moroccan law in Arabic or English with article-level citations, deployed on a VPS as an 8-container production stack.
+A full-stack multilingual legal assistant that answers questions about Moroccan law in the language they're asked, with article-level citations, deployed on a VPS as an 8-container production stack.
 
 - **Ingestion:** Built a Docling-based pipeline with a custom bounding-box sorter that restores Arabic right-to-left reading order, plus 7-level legal hierarchy parsing and article-level chunking. Recovered **400/400 Family Code articles** in a 107-page benchmark run, compared with 393 using raw Docling.
-- **Search & RAG:** Engineered a **7-phase pipeline**: parsing → chunking → Cohere `embed-multilingual-v3.0` → Qdrant indexing → top-20 retrieval → Cohere `rerank-v5.0-pro` (best 5) → Gemini 3.5 Flash-Lite. Answers are prompted to use only retrieved text, cite sources and decline when context is insufficient.
-- **Evaluation:** Achieved **82.33% Recall@1** and **94.24% Recall@5** for dense retrieval on 747 synthetic questions (Context Packing with Guided Decoding), with zero fine-tuning.
+- **Search & RAG:** Engineered a **7-phase pipeline**: parsing → chunking → Cohere `embed-multilingual-v3.0` → Qdrant indexing → top-20 retrieval → Cohere `rerank-v5.0-pro` (best 6) → Gemini 3.5 Flash-Lite. Answers are prompted to use only retrieved text, cite sources and decline when context is insufficient.
+- **Evaluation:** Achieved **89.16% Recall@1** and **96.39% Recall@6** on 747 synthetic questions (Context Packing with Guided Decoding). Reranking raised Recall@1 from about 83%, with zero fine-tuning.
 - **Backend:** Built the Spring Boot 3 orchestration layer: JWT/RBAC with `HttpOnly`, `Secure`, `SameSite` cookies, Google sign-in (OAuth 2.0 / OIDC), email verification, password reset, Flyway, MapStruct and Jakarta Validation. Implemented a Redis daily quota using atomic `INCR`, with refunds for failed requests.
 - **Frontend:** Built an Angular 21 and Tailwind CSS 4 interface with RTL layout, dark mode, cited chat, query history, answer flagging and admin re-ingestion/re-embedding.
 - **DevOps:** Deployed with Docker Compose (health checks, Docker Secrets, private networks), Nginx with Let's Encrypt TLS and rate limiting, and tagged releases with health-check rollback.
