@@ -16,17 +16,18 @@ Strong focus on software quality, testing (JUnit, Mockito), and production-ready
 ---
 
 ## Flagship Project — Qanouni: AI-Powered Moroccan Legal Assistant
-*Master's Thesis (PFE) · Private Repository*
+*Master's Thesis (PFE) · Private Repository · [qanouni.online](https://qanouni.online)*
 
-A full-stack, 7-service microservices platform for querying Moroccan legislation in natural language (Arabic).
+A full-stack legal assistant that answers questions about Moroccan law in Arabic or English with article-level citations, deployed on a VPS as an 8-container production stack.
 
-- **Search & RAG:** Engineered a **7-phase RAG pipeline**: PDF ingestion (Docling) → hierarchical chunking with Arabic heading classification → multilingual embedding (Cohere `embed-multilingual-v3.0`) → vector indexing (Qdrant) → answer generation (Gemini 3.5 Flash). Used prompt engineering to ground answers in retrieved articles, cite sources, and strictly refuse to guess when information is missing.
-- **Metrics:** Achieved **94.77% Recall@6** and **82.32% Recall@1** on a 750-pair synthetic evaluation set (generated via Context Packing with Guided Decoding) with **zero fine-tuning**.
-- **Backend:** Built the Spring Boot 3 orchestration layer: JWT/RBAC auth, **Google sign-in (OAuth 2.0 / OIDC)** with a dual-token flow (refresh token in an `HttpOnly`, `Secure`, `SameSite` cookie), Flyway schema migrations, MapStruct DTOs + Jakarta Validation. Engineered a thread-safe, Redis-backed per-user quota system using atomic `INCR` operations to prevent race conditions.
-- **Infra:** Containerized all 7 services with Docker Compose (health-check dependencies, Docker Secrets, isolated service networking) and self-hosted the full stack on a local network (ready for public deployment).
-- **Frontend:** Built the **Angular 21** frontend with RTL Arabic layout, a conversational chat interface, admin document management, and an answer-flagging system for human-in-the-loop review.
+- **Ingestion:** Built a Docling-based pipeline with a custom bounding-box sorter that restores Arabic right-to-left reading order, plus 7-level legal hierarchy parsing and article-level chunking. Recovered **400/400 Family Code articles** in a 107-page benchmark run, compared with 393 using raw Docling.
+- **Search & RAG:** Engineered a **7-phase pipeline**: parsing → chunking → Cohere `embed-multilingual-v3.0` → Qdrant indexing → top-20 retrieval → Cohere `rerank-v5.0-pro` (best 5) → Gemini 3.5 Flash-Lite. Answers are prompted to use only retrieved text, cite sources and decline when context is insufficient.
+- **Evaluation:** Achieved **82.33% Recall@1** and **94.24% Recall@5** for dense retrieval on 747 synthetic questions (Context Packing with Guided Decoding), with zero fine-tuning.
+- **Backend:** Built the Spring Boot 3 orchestration layer: JWT/RBAC with `HttpOnly`, `Secure`, `SameSite` cookies, Google sign-in (OAuth 2.0 / OIDC), email verification, password reset, Flyway, MapStruct and Jakarta Validation. Implemented a Redis daily quota using atomic `INCR`, with refunds for failed requests.
+- **Frontend:** Built an Angular 21 and Tailwind CSS 4 interface with RTL layout, dark mode, cited chat, query history, answer flagging and admin re-ingestion/re-embedding.
+- **DevOps:** Deployed with Docker Compose (health checks, Docker Secrets, private networks), Nginx with Let's Encrypt TLS and rate limiting, and tagged releases with health-check rollback.
 
-`Java 17` `Spring Boot 3` `OAuth 2.0` `OIDC` `Python` `FastAPI` `LangChain` `Qdrant` `Cohere` `Gemini` `MySQL` `Redis` `MinIO` `Angular` `Docker`
+`Java 17` `Spring Boot 3` `OAuth 2.0` `OIDC` `Python` `FastAPI` `LangChain` `Docling` `Qdrant` `Cohere Embed & Rerank` `Gemini` `MySQL` `Redis` `MinIO` `Angular 21` `Tailwind CSS` `Nginx` `Docker`
 
 ---
 
