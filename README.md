@@ -1,19 +1,15 @@
 <div align="center">
 
 # Hi there, I'm Yassine El Khamlichi
-### Software Engineer | Java Spring Boot Specialist | AI & RAG Systems Architect | M.Sc. Software Quality
+
+### Software Engineer · Backend & AI
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/yassinelkhamlichi)
 [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=for-the-badge&logo=gmail)](mailto:yassinelkhamlichi98@gmail.com)
 
-<br />
-
-**Backend AI Engineer** specializing in **Java Spring Boot microservices** and **RAG system architecture**.
-
-Built and deployed to production **Qanouni** ([qanouni.online](https://qanouni.online)) — an **8-service AI platform** for Arabic legal document retrieval, from PDF ingestion to vector search to API design.
-
-Strong focus on software quality, testing (**JUnit, Mockito**), and production-ready backend systems.
 </div>
+
+I'm a software engineer with a Master's in Software Quality and a background in Mathematics and Computer Science. I enjoy building backend and AI systems that solve real problems, and I care about making them reliable, tested and ready for real users.
 
 ---
 
