@@ -2,7 +2,7 @@
 
 # Hi there, I'm Yassine El Khamlichi
 
-### Software Engineer · Backend & AI
+### Software Engineer | Backend & AI
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/yassinelkhamlichi)
 [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=for-the-badge&logo=gmail)](mailto:yassinelkhamlichi98@gmail.com)
