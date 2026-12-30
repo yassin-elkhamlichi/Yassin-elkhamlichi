@@ -9,8 +9,10 @@
 <br />
 
 **Backend AI Engineer** specializing in **Java Spring Boot microservices** and **RAG system architecture**.
-Built **Qanouni**, a 7-service AI platform for Arabic legal document retrieval — from PDF ingestion to vector search to API design.
-Strong focus on software quality, testing (JUnit, Mockito), and production-ready backend systems.
+
+Built and deployed to production **Qanouni** ([qanouni.online](https://qanouni.online)) — an **8-service AI platform** for Arabic legal document retrieval, from PDF ingestion to vector search to API design.
+
+Strong focus on software quality, testing (**JUnit, Mockito**), and production-ready backend systems.
 </div>
 
 ---
